@@ -21,7 +21,6 @@ from policypal.phase1_handbook import PolicySection, load_handbook  # noqa: E402
 from policypal.phase3_qa_bot import HR_FALLBACK_MESSAGE, PolicyPalBot, PolicyPalResponse  # noqa: E402
 from policypal.phase4_eval import evaluate_suite  # noqa: E402
 
-
 st.set_page_config(
     page_title="PolicyPal — Policy Q&A Assistant",
     page_icon="📘",
@@ -30,20 +29,24 @@ st.set_page_config(
 )
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading company handbook...")
 def get_handbook() -> List[PolicySection]:
     """Load and cache the parsed company handbook sections."""
-    return load_handbook()
+    sections = load_handbook()
+    if not sections:
+        raise ValueError("Handbook loaded with 0 policy sections.")
+    return sections
 
 
 def build_bot(
+    sections: List[PolicySection],
     min_combined: float,
     min_specific_cov: float,
     min_vocab_pres: float,
 ) -> PolicyPalBot:
     """Create a PolicyPalBot with the currently configured refusal thresholds."""
     return PolicyPalBot(
-        sections=get_handbook(),
+        sections=sections,
         min_combined_score=min_combined,
         min_specific_coverage=min_specific_cov,
         min_vocab_presence=min_vocab_pres,
@@ -72,7 +75,16 @@ def render_bot_response(resp: PolicyPalResponse, section_lookup: Dict[str, Polic
 
 
 def main() -> None:
-    sections = get_handbook()
+    try:
+        sections = get_handbook()
+    except Exception as exc:
+        st.error(f"Failed to load the policy handbook: {exc}")
+        st.info(
+            "Verify that the handbook data file exists in the repository and that "
+            "`policypal.phase1_handbook.load_handbook()` succeeds from the project root."
+        )
+        st.stop()
+
     section_lookup = {sec.section_id: sec for sec in sections}
 
     st.title("📘 PolicyPal — Company Policy Q&A Assistant")
@@ -110,7 +122,7 @@ def main() -> None:
             help="Minimum fraction of subject-specific query terms that must exist anywhere in the handbook.",
         )
 
-        if st.button("Clear Chat History", use_container_width=True):
+        if st.button("Clear Chat History", width="stretch"):
             st.session_state["messages"] = []
             st.rerun()
 
@@ -124,10 +136,10 @@ def main() -> None:
             "Does the company reimburse cryptocurrency losses?",
         ]
         for idx, sample in enumerate(sample_prompts):
-            if st.button(sample, key=f"sample_{idx}", use_container_width=True):
+            if st.button(sample, key=f"sample_{idx}", width="stretch"):
                 st.session_state["pending_prompt"] = sample
 
-    bot = build_bot(min_combined, min_specific_cov, min_vocab_pres)
+    bot = build_bot(sections, min_combined, min_specific_cov, min_vocab_pres)
 
     tab_chat, tab_handbook, tab_eval = st.tabs(
         ["💬 Ask PolicyPal", "📖 Handbook Explorer", "📊 30-Question Benchmark"]
@@ -227,7 +239,7 @@ def main() -> None:
                     "Status": "PASS" if r.passed else "FAIL",
                 }
             )
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width="stretch", hide_index=True)
 
 
 if __name__ == "__main__":
