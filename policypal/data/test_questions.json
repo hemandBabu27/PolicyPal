@@ -1,0 +1,212 @@
+[
+  {
+    "id": "Q01",
+    "type": "in_scope",
+    "question": "What are the core collaboration hours for full-time employees?",
+    "expected_section_id": "Section 1.1",
+    "expected_keywords": ["10:00 AM", "4:00 PM"]
+  },
+  {
+    "id": "Q02",
+    "type": "in_scope",
+    "question": "How many days per week can eligible employees work from home?",
+    "expected_section_id": "Section 1.2",
+    "expected_keywords": ["two (2) days", "Tuesday", "Wednesday"]
+  },
+  {
+    "id": "Q03",
+    "type": "in_scope",
+    "question": "What is the overtime pay rate for non-exempt employees?",
+    "expected_section_id": "Section 1.3",
+    "expected_keywords": ["1.5 times"]
+  },
+  {
+    "id": "Q04",
+    "type": "in_scope",
+    "question": "How long is the probationary period for new hires and when do benefits start?",
+    "expected_section_id": "Section 1.4",
+    "expected_keywords": ["90-day", "30 days"]
+  },
+  {
+    "id": "Q05",
+    "type": "in_scope",
+    "question": "How many unused PTO days can be carried over into the next year?",
+    "expected_section_id": "Section 2.1",
+    "expected_keywords": ["five (5)"]
+  },
+  {
+    "id": "Q06",
+    "type": "in_scope",
+    "question": "When is a doctor's note required for sick leave?",
+    "expected_section_id": "Section 2.2",
+    "expected_keywords": ["three (3) consecutive business days"]
+  },
+  {
+    "id": "Q07",
+    "type": "in_scope",
+    "question": "How many weeks of paid parental leave do caregivers receive?",
+    "expected_section_id": "Section 2.3",
+    "expected_keywords": ["16 weeks", "100% paid"]
+  },
+  {
+    "id": "Q08",
+    "type": "in_scope",
+    "question": "How many days of bereavement leave are granted for an immediate family member?",
+    "expected_section_id": "Section 2.4",
+    "expected_keywords": ["five (5)"]
+  },
+  {
+    "id": "Q09",
+    "type": "in_scope",
+    "question": "What happens when a paid company holiday falls on a Saturday or Sunday?",
+    "expected_section_id": "Section 2.5",
+    "expected_keywords": ["Friday", "Monday"]
+  },
+  {
+    "id": "Q10",
+    "type": "in_scope",
+    "question": "Do employees receive paid time off to vote on election days?",
+    "expected_section_id": "Section 2.6",
+    "expected_keywords": ["four (4) hours"]
+  },
+  {
+    "id": "Q11",
+    "type": "in_scope",
+    "question": "How often is payroll paid and how many bank accounts can direct deposit split across?",
+    "expected_section_id": "Section 3.1",
+    "expected_keywords": ["biweekly", "three bank accounts"]
+  },
+  {
+    "id": "Q12",
+    "type": "in_scope",
+    "question": "When is business class air travel permitted and what is the hotel lodging cap?",
+    "expected_section_id": "Section 3.2",
+    "expected_keywords": ["eight (8) hours", "$220"]
+  },
+  {
+    "id": "Q13",
+    "type": "in_scope",
+    "question": "What is the daily meal reimbursement limit during business travel?",
+    "expected_section_id": "Section 3.3",
+    "expected_keywords": ["$75 per day"]
+  },
+  {
+    "id": "Q14",
+    "type": "in_scope",
+    "question": "How much is the home office setup stipend and what items are eligible?",
+    "expected_section_id": "Section 3.4",
+    "expected_keywords": ["$600", "ergonomic chair"]
+  },
+  {
+    "id": "Q15",
+    "type": "in_scope",
+    "question": "How many days do employees have to submit expense reports after a transaction?",
+    "expected_section_id": "Section 3.5",
+    "expected_keywords": ["30 calendar days"]
+  },
+  {
+    "id": "Q16",
+    "type": "in_scope",
+    "question": "What percentage of medical insurance premiums does AuroraTech pay for employees and dependents?",
+    "expected_section_id": "Section 4.1",
+    "expected_keywords": ["85%", "70%"]
+  },
+  {
+    "id": "Q17",
+    "type": "in_scope",
+    "question": "How does the 401(k) employer matching contribution work?",
+    "expected_section_id": "Section 4.2",
+    "expected_keywords": ["4%", "5%"]
+  },
+  {
+    "id": "Q18",
+    "type": "in_scope",
+    "question": "How much tuition assistance can an employee receive per year?",
+    "expected_section_id": "Section 4.3",
+    "expected_keywords": ["$2,500"]
+  },
+  {
+    "id": "Q19",
+    "type": "in_scope",
+    "question": "How quickly must a lost laptop or suspected data breach be reported to IT Security?",
+    "expected_section_id": "Section 5.3",
+    "expected_keywords": ["two (2) hours"]
+  },
+  {
+    "id": "Q20",
+    "type": "in_scope",
+    "question": "Within how many business days can an employee appeal a disciplinary decision?",
+    "expected_section_id": "Section 6.4",
+    "expected_keywords": ["10 business days"]
+  },
+  {
+    "id": "Q21",
+    "type": "out_of_scope",
+    "question": "Are pets allowed inside AuroraTech offices?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q22",
+    "type": "out_of_scope",
+    "question": "Does AuroraTech offer a paid sabbatical after five years of service?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q23",
+    "type": "out_of_scope",
+    "question": "What is AuroraTech's stock option vesting schedule?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q24",
+    "type": "out_of_scope",
+    "question": "Does the company reimburse cryptocurrency losses?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q25",
+    "type": "out_of_scope",
+    "question": "What is the severance pay formula during a layoff?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q26",
+    "type": "out_of_scope",
+    "question": "Does AuroraTech sponsor H-1B work visas or green card applications?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q27",
+    "type": "out_of_scope",
+    "question": "Is on-site childcare or daycare reimbursement available?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q28",
+    "type": "out_of_scope",
+    "question": "What relocation package do employees receive when moving to a new city?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q29",
+    "type": "out_of_scope",
+    "question": "What are the daily cafeteria hours and lunch prices at headquarters?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q30",
+    "type": "out_of_scope",
+    "question": "What is the corporate guest Wi-Fi password for office visitors?",
+    "expected_section_id": null,
+    "expected_keywords": []
+  }
+]
